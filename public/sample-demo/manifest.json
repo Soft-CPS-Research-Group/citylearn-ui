@@ -1,0 +1,34 @@
+[
+  {
+    "folder": "rbc-smart-demo",
+    "files": [
+      "rbc-smart-demo/exported_kpis.csv",
+      "rbc-smart-demo/exported_data_community_ep1.csv",
+      "rbc-smart-demo/exported_data_pricing_ep1.csv",
+      "rbc-smart-demo/exported_data_building_1_ep1.csv",
+      "rbc-smart-demo/exported_data_building_1_battery_ep1.csv",
+      "rbc-smart-demo/exported_data_building_1_charger_1_1_ep1.csv",
+      "rbc-smart-demo/exported_data_building_2_ep1.csv",
+      "rbc-smart-demo/exported_data_building_2_battery_ep1.csv",
+      "rbc-smart-demo/exported_data_building_4_ep1.csv",
+      "rbc-smart-demo/exported_data_building_4_charger_4_1_ep1.csv",
+      "rbc-smart-demo/exported_data_electric_vehicle_1_ep1.csv"
+    ]
+  },
+  {
+    "folder": "rbc-basic-demo",
+    "files": [
+      "rbc-basic-demo/exported_kpis.csv",
+      "rbc-basic-demo/exported_data_community_ep1.csv",
+      "rbc-basic-demo/exported_data_pricing_ep1.csv",
+      "rbc-basic-demo/exported_data_building_1_ep1.csv",
+      "rbc-basic-demo/exported_data_building_1_battery_ep1.csv",
+      "rbc-basic-demo/exported_data_building_1_charger_1_1_ep1.csv",
+      "rbc-basic-demo/exported_data_building_2_ep1.csv",
+      "rbc-basic-demo/exported_data_building_2_battery_ep1.csv",
+      "rbc-basic-demo/exported_data_building_4_ep1.csv",
+      "rbc-basic-demo/exported_data_building_4_charger_4_1_ep1.csv",
+      "rbc-basic-demo/exported_data_electric_vehicle_1_ep1.csv"
+    ]
+  }
+]

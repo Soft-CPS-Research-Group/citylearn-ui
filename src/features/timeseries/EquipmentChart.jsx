@@ -35,6 +35,19 @@ import {
 } from "recharts";
 import { formatTimelineValue } from "../../results/temporal.js";
 import { BarChart3, RotateCcw } from "lucide-react";
+import { CeramicSprite } from "../studio/StudioIcons.jsx";
+
+function ceramicKindForChart(item) {
+  const t = String(item?.type || "").toLowerCase();
+  if (t === "community") return "community";
+  if (t === "production" || t === "pv") return "pv";
+  if (t === "battery") return "battery";
+  if (t === "charger") return "charger";
+  if (t === "ev") return "ev";
+  if (t === "consumption") return "meter";
+  if (t === "hvac") return "hvac";
+  return null;
+}
 
 function EquipmentChart({ item, controls = null }) {
   const [tableView, setTableView] = useState(Boolean(item.series.tableOnly));
@@ -145,9 +158,14 @@ function EquipmentPlot({ item, controls = null }) {
       data-range-end={range[1]}
     >
       <header className="equipment-header">
-        <div>
-          <span className="eyebrow">{chartConfig.kind}</span>
-          <h3 title={item.series.fileName}>{chartTitle(item)}</h3>
+        <div className="equipment-header-main">
+          {ceramicKindForChart(item) && (
+            <CeramicSprite kind={ceramicKindForChart(item)} size={36} />
+          )}
+          <div>
+            <span className="eyebrow">{chartConfig.kind}</span>
+            <h3 title={item.series.fileName}>{chartTitle(item)}</h3>
+          </div>
         </div>
         <div className="chart-actions">
           {zoom.zoomed && (

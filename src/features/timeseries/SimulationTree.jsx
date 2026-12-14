@@ -1,14 +1,20 @@
-import {
-  Building2,
-  Car,
-  CircleDollarSign,
-  FileSpreadsheet,
-  ChevronDown,
-  ChevronRight,
-  Search,
-} from "lucide-react";
+import { CircleDollarSign, FileSpreadsheet, ChevronDown, ChevronRight, Search } from "lucide-react";
 import { useState } from "react";
+import { CeramicSprite } from "../studio/StudioIcons.jsx";
 import { isBauReference } from "./chart-presentation.js";
+
+function ceramicKindForItem(item) {
+  if (!item) return null;
+  const t = String(item.type || "").toLowerCase();
+  if (t === "community") return "community";
+  if (t === "production" || t === "pv") return "pv";
+  if (t === "battery") return "battery";
+  if (t === "charger") return "charger";
+  if (t === "ev") return "ev";
+  if (t === "consumption") return "meter";
+  if (t === "hvac") return "hvac";
+  return null;
+}
 
 function SimulationTree({
   tree,
@@ -64,7 +70,7 @@ function SimulationTree({
           onClick={onSelectCommunity}
           title="Show community charts"
         >
-          <Building2 size={14} aria-hidden="true" />
+          <CeramicSprite kind="community" size={24} />
           <span className="sim-tree-context-label">{communityItem?.label || communityLabel}</span>
         </button>
         <label className="tree-search search-box">
@@ -98,7 +104,7 @@ function SimulationTree({
           <TreeGroupNode
             id="vehicles"
             label="Electric vehicles"
-            icon={Car}
+            ceramicKind="ev"
             items={tree.vehicles}
             selectedItem={selectedItem}
             expanded={expanded}
@@ -170,7 +176,7 @@ function TreeBuildingNode({
           title={building.label}
         >
           <span className="sim-tree-icon">
-            <Building2 size={14} />
+            <CeramicSprite kind="house" size={20} />
           </span>
           <span>{building.label}</span>
         </button>
@@ -212,6 +218,7 @@ function TreeGroupNode({
   id,
   label,
   icon: Icon,
+  ceramicKind,
   items,
   selectedItem,
   expanded,
@@ -222,13 +229,13 @@ function TreeGroupNode({
 
   return (
     <li>
-      <div className="sim-tree-row is-group">
+      <div className="sim-tree-row is-group is-root-level">
         <button className="sim-tree-toggle" type="button" onClick={() => onToggle(id)}>
           {isOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
         </button>
         <button className="sim-tree-label" type="button" onClick={() => onToggle(id)}>
           <span className="sim-tree-icon">
-            <Icon size={14} />
+            {ceramicKind ? <CeramicSprite kind={ceramicKind} size={18} /> : <Icon size={14} />}
           </span>
           <span>{label}</span>
         </button>
@@ -251,6 +258,7 @@ function TreeGroupNode({
 
 function TreeLeaf({ item, selectedItem, onSelect }) {
   const Icon = item.icon;
+  const ceramicKind = ceramicKindForItem(item);
   return (
     <li>
       <div className={selectedItem?.id === item.id ? "sim-tree-row is-selected" : "sim-tree-row"}>
@@ -262,7 +270,7 @@ function TreeLeaf({ item, selectedItem, onSelect }) {
           title={item.series.relativePath}
         >
           <span className="sim-tree-icon">
-            <Icon size={14} />
+            {ceramicKind ? <CeramicSprite kind={ceramicKind} size={18} /> : <Icon size={14} />}
           </span>
           <span>{item.label}</span>
         </button>

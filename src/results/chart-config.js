@@ -11,14 +11,14 @@ import {
 import { inferAggregation } from "./aggregation.js";
 
 export const CHART_COLORS = [
-  "#0f766e",
-  "#2563eb",
-  "#d97706",
-  "#be123c",
-  "#6d28d9",
-  "#4d7c0f",
-  "#b45309",
-  "#0e7490",
+  "#59765b",
+  "#c07a45",
+  "#577b8c",
+  "#b35c44",
+  "#8a9a5b",
+  "#3f6e78",
+  "#9d702c",
+  "#6f7d6e",
 ];
 
 const percentFormatter = (value) => `${formatNumber(value)}%`;
@@ -58,7 +58,7 @@ export function getEquipmentChartConfig(item) {
           field: field(["Net Electricity Consumption-kWh"]),
           chart: "bar",
           strategy: "sum",
-          color: "#d97706",
+          color: "#c07a45",
         },
         {
           key: "community-non-shiftable",
@@ -66,7 +66,7 @@ export function getEquipmentChartConfig(item) {
           field: field(["Non-shiftable Load-kWh"]),
           chart: "bar",
           strategy: "sum",
-          color: "#2563eb",
+          color: "#577b8c",
         },
         {
           key: "community-pv",
@@ -79,7 +79,7 @@ export function getEquipmentChartConfig(item) {
           ]),
           chart: "bar",
           strategy: "sum",
-          color: "#6d28d9",
+          color: "#59765b",
         },
         {
           key: "community-ev",
@@ -87,7 +87,7 @@ export function getEquipmentChartConfig(item) {
           field: field(["Energy Production From EV-kWh"]),
           chart: "bar",
           strategy: "sum",
-          color: "#0f766e",
+          color: "#3f6e78",
         },
       ],
     },
@@ -106,7 +106,7 @@ export function getEquipmentChartConfig(item) {
           ]),
           chart: "bar",
           strategy: "sum",
-          color: "#6d28d9",
+          color: "#59765b",
         },
         {
           key: "ev-production",
@@ -118,7 +118,7 @@ export function getEquipmentChartConfig(item) {
           ]),
           chart: "bar",
           strategy: "sum",
-          color: "#0f766e",
+          color: "#3f6e78",
         },
       ],
     },
@@ -137,7 +137,7 @@ export function getEquipmentChartConfig(item) {
           ]),
           chart: "bar",
           strategy: "sum",
-          color: "#2563eb",
+          color: "#577b8c",
         },
         {
           key: "net-consumption",
@@ -149,7 +149,7 @@ export function getEquipmentChartConfig(item) {
           ]),
           chart: "bar",
           strategy: "sum",
-          color: "#d97706",
+          color: "#c07a45",
         },
       ],
     },
@@ -170,7 +170,7 @@ export function getEquipmentChartConfig(item) {
           chart: "bar",
           strategy: "sum",
           stackId: "battery",
-          color: "#2563eb",
+          color: "#577b8c",
         },
         {
           key: "battery-discharge",
@@ -181,7 +181,7 @@ export function getEquipmentChartConfig(item) {
           chart: "bar",
           strategy: "sum",
           stackId: "battery",
-          color: "#d97706",
+          color: "#c07a45",
         },
         {
           key: "battery-soc",
@@ -191,7 +191,7 @@ export function getEquipmentChartConfig(item) {
           strategy: "avg",
           axis: "right",
           transform: normalizePercent,
-          color: "#be123c",
+          color: "#a84e44",
         },
       ],
     },
@@ -229,7 +229,7 @@ export function getEquipmentChartConfig(item) {
           sourceFields: [chargerConsumptionField, chargerProductionField],
           chart: "bar",
           strategy: "sum",
-          color: "#2563eb",
+          color: "#577b8c",
         },
         {
           key: "charger-arrival",
@@ -241,7 +241,7 @@ export function getEquipmentChartConfig(item) {
           transform: normalizeVisiblePercent,
           curve: "stepAfter",
           dashArray: "5 4",
-          color: "#6d28d9",
+          color: "#7b8b65",
         },
         {
           key: "charger-required",
@@ -253,7 +253,7 @@ export function getEquipmentChartConfig(item) {
           transform: normalizeVisiblePercent,
           curve: "stepAfter",
           dashArray: "5 4",
-          color: "#d97706",
+          color: "#c07a45",
         },
         {
           key: "charger-soc",
@@ -263,7 +263,7 @@ export function getEquipmentChartConfig(item) {
           strategy: "avg",
           axis: "right",
           transform: normalizeVisiblePercent,
-          color: "#172033",
+          color: "#3f6e78",
         },
       ],
     },
@@ -279,7 +279,7 @@ export function getEquipmentChartConfig(item) {
           chart: "line",
           strategy: "avg",
           transform: normalizePercent,
-          color: "#6d28d9",
+          color: "#7b8b65",
         },
         {
           key: "required-departure",
@@ -288,7 +288,7 @@ export function getEquipmentChartConfig(item) {
           chart: "line",
           strategy: "avg",
           transform: normalizePercent,
-          color: "#d97706",
+          color: "#c07a45",
         },
         {
           key: "ev-soc",
@@ -297,7 +297,7 @@ export function getEquipmentChartConfig(item) {
           chart: "line",
           strategy: "avg",
           transform: normalizePercent,
-          color: "#0f766e",
+          color: "#59765b",
         },
       ],
     },
@@ -318,7 +318,7 @@ export function getEquipmentChartConfig(item) {
           ]),
           chart: "bar",
           strategy: "sum",
-          color: "#6d28d9",
+          color: "#59765b",
         },
         {
           key: "uv",
@@ -326,7 +326,7 @@ export function getEquipmentChartConfig(item) {
           field: field(["uv", "UV"]),
           chart: "bar",
           strategy: "sum",
-          color: "#2563eb",
+          color: "#577b8c",
         },
         {
           key: "amt",
@@ -334,7 +334,7 @@ export function getEquipmentChartConfig(item) {
           field: field(["amt", "AMT"]),
           chart: "bar",
           strategy: "sum",
-          color: "#d97706",
+          color: "#c07a45",
         },
       ],
     },
@@ -348,7 +348,7 @@ export function getEquipmentChartConfig(item) {
           field: field(["electricity_pricing-$/kWh", "electricity_pricing", "price"]),
           chart: "line",
           strategy: "avg",
-          color: "#d97706",
+          color: "#c07a45",
         },
         {
           key: "price-1",
@@ -359,7 +359,7 @@ export function getEquipmentChartConfig(item) {
           ]),
           chart: "line",
           strategy: "avg",
-          color: "#6d28d9",
+          color: "#577b8c",
         },
         {
           key: "price-2",
@@ -370,7 +370,7 @@ export function getEquipmentChartConfig(item) {
           ]),
           chart: "line",
           strategy: "avg",
-          color: "#0f766e",
+          color: "#59765b",
         },
         {
           key: "carbon",
@@ -378,7 +378,7 @@ export function getEquipmentChartConfig(item) {
           field: field(["carbon_intensity", "carbon_intensity_predicted"]),
           chart: "line",
           strategy: "avg",
-          color: "#be123c",
+          color: "#a84e44",
         },
       ],
     },

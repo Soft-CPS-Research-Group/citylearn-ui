@@ -1,5 +1,6 @@
-import { Table2, Building2, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useState } from "react";
+import { CeramicSprite } from "../studio/StudioIcons.jsx";
 
 function KpiScopeTree({ scopes, selectedScopeId, onSelectScope }) {
   const [query, setQuery] = useState("");
@@ -26,7 +27,7 @@ function KpiScopeTree({ scopes, selectedScopeId, onSelectScope }) {
             }
             onClick={() => onSelectScope(community.id)}
           >
-            <Table2 size={14} aria-hidden="true" />
+            <CeramicSprite kind="community" size={24} />
             <span className="sim-tree-context-label">{community.label}</span>
           </button>
         )}
@@ -42,30 +43,36 @@ function KpiScopeTree({ scopes, selectedScopeId, onSelectScope }) {
         </label>
       </header>
       <ul className="sim-tree-list">
-        {buildings.map((scope) => (
-          <li key={scope.id}>
-            <div
-              className={
-                selectedScopeId === scope.id
-                  ? "sim-tree-row is-selected is-root-level"
-                  : "sim-tree-row is-root-level"
-              }
-            >
-              <span className="sim-tree-toggle is-spacer" />
-              <button
-                className="sim-tree-label"
-                type="button"
-                title={scope.qualified ? scope.label : scope.column}
-                onClick={() => onSelectScope(scope.id)}
+        {buildings.map((scope) => {
+          const isCommunityScope =
+            scope.group === "community" ||
+            scope.group === "portfolio" ||
+            /portfolio|community|district/i.test(scope.label);
+          return (
+            <li key={scope.id}>
+              <div
+                className={
+                  selectedScopeId === scope.id
+                    ? "sim-tree-row is-selected is-root-level"
+                    : "sim-tree-row is-root-level"
+                }
               >
-                <span className="sim-tree-icon">
-                  <Building2 size={14} />
-                </span>
-                <span>{scope.label}</span>
-              </button>
-            </div>
-          </li>
-        ))}
+                <span className="sim-tree-toggle is-spacer" />
+                <button
+                  className="sim-tree-label"
+                  type="button"
+                  title={scope.qualified ? scope.label : scope.column}
+                  onClick={() => onSelectScope(scope.id)}
+                >
+                  <span className="sim-tree-icon">
+                    <CeramicSprite kind={isCommunityScope ? "community" : "house"} size={20} />
+                  </span>
+                  <span>{scope.label}</span>
+                </button>
+              </div>
+            </li>
+          );
+        })}
         {query.trim() && !buildings.length && (
           <li className="tree-empty">No scopes match this search.</li>
         )}

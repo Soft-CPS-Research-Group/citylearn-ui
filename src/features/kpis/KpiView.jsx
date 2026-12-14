@@ -13,9 +13,30 @@ import {
   formatToneLabel,
   formatKpiDrilldownValue,
 } from "../../results/kpi-drilldown.js";
-import { Table2, Search } from "lucide-react";
+import {
+  Activity,
+  BatteryCharging,
+  Car,
+  CircleDollarSign,
+  Search,
+  ShieldCheck,
+  Sun,
+  Table2,
+  Zap,
+} from "lucide-react";
 import { KpiScopeTree } from "./KpiScopeTree.jsx";
 import { resolveKpiFamilyIcon } from "./icons.js";
+
+function resolvePrioritySignalVisual(signal) {
+  const id = `${signal?.id || ""} ${signal?.title || ""}`.toLowerCase();
+  if (/cost|saving/.test(id)) return { icon: CircleDollarSign, tone: "sage" };
+  if (/tolerance/.test(id)) return { icon: ShieldCheck, tone: "slate" };
+  if (/ev|vehicle/.test(id)) return { icon: Car, tone: "slate" };
+  if (/violation|limit/.test(id)) return { icon: Zap, tone: "amber" };
+  if (/battery|storage/.test(id)) return { icon: BatteryCharging, tone: "slate" };
+  if (/solar|pv/.test(id)) return { icon: Sun, tone: "amber" };
+  return { icon: Activity, tone: "sage" };
+}
 
 function KpiView({ simulation }) {
   const kpis = simulation.kpis;
@@ -90,17 +111,24 @@ function KpiView({ simulation }) {
           </header>
 
           <div className="kpi-priority-grid">
-            {scorecard.prioritySignals.map((signal) => (
-              <article
-                className={`kpi-priority-tile${signal.reported ? "" : " is-missing"}`}
-                key={signal.id}
-              >
-                <header>
-                  <small>{signal.title}</small>
-                </header>
-                <strong>{formatKpiScorecardValue(signal)}</strong>
-              </article>
-            ))}
+            {scorecard.prioritySignals.map((signal) => {
+              const visual = resolvePrioritySignalVisual(signal);
+              const SignalIcon = visual.icon;
+              return (
+                <article
+                  className={`kpi-priority-tile tone-accent-${visual.tone}${signal.reported ? "" : " is-missing"}`}
+                  key={signal.id}
+                >
+                  <header>
+                    <small>{signal.title}</small>
+                    <span className={`kpi-tile-badge is-${visual.tone}`} aria-hidden="true">
+                      <SignalIcon size={14} strokeWidth={2} />
+                    </span>
+                  </header>
+                  <strong className="tabular">{formatKpiScorecardValue(signal)}</strong>
+                </article>
+              );
+            })}
           </div>
         </section>
 

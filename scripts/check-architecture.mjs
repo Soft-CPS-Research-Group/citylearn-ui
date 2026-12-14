@@ -61,12 +61,13 @@ for (const file of files(source)) {
   inspect(linter.getSourceCode().ast);
   for (const specifier of new Set(specifiers)) {
     if (
-      file.startsWith(path.join(source, "results") + path.sep) &&
+      (file.startsWith(path.join(source, "results") + path.sep) ||
+        file.startsWith(path.join(source, "studio", "model") + path.sep)) &&
       (/^(react|react-dom|recharts|lucide-react)(\/|$)/.test(specifier) ||
         specifier.includes("/components/") ||
         specifier.includes("/features/"))
     )
-      throw new Error(`Result model imports presentation: ${file} -> ${specifier}`);
+      throw new Error(`Domain model imports presentation: ${file} -> ${specifier}`);
     if (!specifier.startsWith(".")) continue;
     const target = path.resolve(path.dirname(file), specifier);
     if (!fs.existsSync(target)) throw new Error(`Unresolved import: ${file} -> ${specifier}`);

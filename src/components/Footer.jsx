@@ -1,33 +1,34 @@
 function Footer() {
+  const base = import.meta.env.BASE_URL || "./";
   const logos = [
     {
       href: "https://www2.isep.ipp.pt/softcps/",
       label: "SoftCPS",
-      src: "/logos/softcps.png",
+      src: `${base}logos/softcps.png`,
       className: "footer-logo-softcps",
     },
     {
       href: "https://www.isep.ipp.pt/",
       label: "ISEP",
-      src: "/logos/ISEP-light.png",
+      src: `${base}logos/ISEP-light.png`,
       className: "footer-logo-isep",
     },
     {
       href: "https://www.portugal.gov.pt/pt/gc25",
       label: "Portuguese Republic",
-      src: "/logos/Digital_RP_4C.svg",
+      src: `${base}logos/Digital_RP_4C.svg`,
       className: "footer-logo-digital",
     },
     {
       href: "https://www.fct.pt/",
       label: "FCT",
-      src: "/logos/fct_light.jpg",
+      src: `${base}logos/fct_light.jpg`,
       className: "footer-logo-fct",
     },
     {
       href: "https://portugal2030.pt/",
       label: "Portugal 2030",
-      src: "/logos/PRD_PDQI(1).png",
+      src: `${base}logos/PRD_PDQI(1).png`,
       className: "footer-logo-prd",
     },
   ];

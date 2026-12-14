@@ -1,27 +1,46 @@
-import { FolderOpen, Upload, Database, Search, X, GitCompareArrows } from "lucide-react";
+import { Upload, Database, Search, X, GitCompareArrows, Sparkles } from "lucide-react";
 import { useMemo } from "react";
+import { AnalyticsIcon } from "../features/studio/StudioIcons.jsx";
 
-function EmptyState({ onImport, isParsing, error }) {
+function EmptyState({ onImport, onLoadSample, isParsing, error }) {
   return (
     <main className="empty-state">
-      <div className="empty-visual" aria-hidden="true">
-        <FolderOpen size={58} />
+      <div className="empty-state-card">
+        <div className="empty-visual" aria-hidden="true">
+          <AnalyticsIcon size={84} />
+        </div>
+        <div className="empty-copy">
+          <span className="eyebrow">No simulations loaded</span>
+          <h2>Import CityLearn simulation folders</h2>
+          <p>
+            Drop or pick local CSV / Parquet simulation folders from your machine, or load a bundled
+            two-controller sample to explore timeseries, KPIs and comparisons.
+          </p>
+        </div>
+        <div className="empty-state-actions">
+          <button
+            className="st-btn-primary st-btn-lg"
+            type="button"
+            onClick={onImport}
+            disabled={isParsing}
+          >
+            <Upload size={17} aria-hidden="true" />
+            {isParsing ? "Importing" : "Choose folders"}
+          </button>
+          {onLoadSample && (
+            <button
+              className="st-btn-quiet st-btn-lg"
+              type="button"
+              onClick={onLoadSample}
+              disabled={isParsing}
+            >
+              <Sparkles size={16} aria-hidden="true" />
+              Load sample results
+            </button>
+          )}
+        </div>
+        {error && <p className="inline-error">{error}</p>}
       </div>
-      <div className="empty-copy">
-        <span className="eyebrow">No simulations loaded</span>
-        <h2>Import CityLearn simulation folders</h2>
-        <p>For a quick test, choose the repo folder sample-results.</p>
-      </div>
-      <button
-        className="button button-primary button-large"
-        type="button"
-        onClick={onImport}
-        disabled={isParsing}
-      >
-        <Upload size={18} aria-hidden="true" />
-        {isParsing ? "Importing" : "Choose folders"}
-      </button>
-      {error && <p className="inline-error">{error}</p>}
     </main>
   );
 }
