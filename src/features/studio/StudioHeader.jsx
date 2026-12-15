@@ -23,11 +23,7 @@ export function StudioHeader({ theme, onToggleTheme, layer, onOpenLanding, onOpe
           <a href="https://www.citylearn.net/" target="_blank" rel="noreferrer">
             Docs
           </a>
-          <a
-            href="https://github.com/intelligent-environments-lab/CityLearn"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a href="https://github.com/citylearn-project/CityLearn" target="_blank" rel="noreferrer">
             GitHub
           </a>
           <button

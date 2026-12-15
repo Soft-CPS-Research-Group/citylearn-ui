@@ -121,16 +121,16 @@ export function LandingPage({ theme, onLaunchStudio, onOpenResults }) {
       <section className="landing-section">
         <div className="stats-grid">
           <div>
-            <div className="stat-value tabular">200+</div>
-            <div className="stat-label">Peer-reviewed papers citing CityLearn</div>
+            <div className="stat-value tabular">400+</div>
+            <div className="stat-label">Research papers citing CityLearn</div>
           </div>
           <div>
-            <div className="stat-value tabular">5 Editions</div>
-            <div className="stat-label">International NeurIPS & global challenges</div>
+            <div className="stat-value tabular">4k+ / mo</div>
+            <div className="stat-label">PyPI downloads · 660+ GitHub stars</div>
           </div>
           <div>
-            <div className="stat-value tabular">15+ Datasets</div>
-            <div className="stat-label">Open multi-building energy benchmarks</div>
+            <div className="stat-value tabular">35+ Datasets</div>
+            <div className="stat-label">Open benchmarks across 4 Challenge editions</div>
           </div>
         </div>
 
